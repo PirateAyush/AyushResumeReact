@@ -1,6 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import profileImage from './images/profile.jpeg';
-import { Linkedin, Mail, Phone } from "lucide-react";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
+
+const LINKEDIN_URL = 'https://www.linkedin.com/in/ayush-more-dev';
+const GITHUB_URL = 'https://github.com/PirateAyush';
+
+// Full class names so Tailwind keeps them in the production build
+const CHIP_COLORS = {
+  blue: 'bg-blue-50 text-blue-700 hover:bg-blue-600',
+  green: 'bg-green-50 text-green-700 hover:bg-green-600',
+  purple: 'bg-purple-50 text-purple-700 hover:bg-purple-600',
+  orange: 'bg-orange-50 text-orange-700 hover:bg-orange-600',
+  teal: 'bg-teal-50 text-teal-700 hover:bg-teal-600',
+  indigo: 'bg-indigo-50 text-indigo-700 hover:bg-indigo-600',
+};
+
+const BACKEND_CHIP_COLORS = {
+  green: 'bg-green-100 text-green-700 hover:bg-green-600 hover:text-white',
+  purple: 'bg-purple-100 text-purple-700 hover:bg-purple-600 hover:text-white',
+  orange: 'bg-orange-100 text-orange-700 hover:bg-orange-600 hover:text-white',
+};
 
 const useTypewriter = (texts, speed = 100, deleteSpeed = 50, pauseDuration = 2000) => {
   const [displayText, setDisplayText] = useState('');
@@ -38,10 +57,10 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
 
   const typedText = useTypewriter([
-    'Software Engineer I at ImpactGuru',
-    'Laravel & Django Expert',
-    'Manual Operations Automator Using Cron & Jobs',
-    'React Specialist'
+    'Software Engineer at Medify Nexus',
+    'Backend Engineer · PHP & Laravel',
+    'Payments, Refunds & Reconciliation',
+    'HealthTech & FinTech Systems on AWS'
   ], 50, 35, 1500);
 
   useEffect(() => {
@@ -159,9 +178,10 @@ function App() {
               </div>
               
               <p className="text-lg text-gray-600 leading-relaxed mb-8">
-                Full Stack Developer specializing in Laravel, Django, and React. 
-                Currently pursuing MSc in Computer Science with expertise in building 
-                scalable web applications and automation systems.
+                Backend Software Engineer with 3+ years building production systems in PHP
+                (Laravel/Lumen) and MySQL across FinTech and HealthTech. Specialised in payment
+                systems: 5+ gateways with idempotent webhook processing, plus automated refunds,
+                settlements and reconciliation.
               </p>
               
               <div className="flex flex-wrap gap-4">
@@ -199,7 +219,8 @@ function App() {
 
                 <div className="flex gap-4 mt-8">
                   {[
-                    { href: 'https://www.linkedin.com/in/ayush-more-5b5b09250', icon: <Linkedin size={20} />, label: 'LinkedIn' },
+                    { href: LINKEDIN_URL, icon: <Linkedin size={20} />, label: 'LinkedIn' },
+                    { href: GITHUB_URL, icon: <Github size={20} />, label: 'GitHub' },
                     { href: 'mailto:ayushmorebb@gmail.com', icon: <Mail size={20} />, label: 'Email' },
                     { href: 'tel:+919324843109', icon: <Phone size={20} />, label: 'Phone' }
                   ].map((social, index) => (
@@ -246,39 +267,39 @@ function App() {
               Impact & Achievements
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Delivering measurable business value through automation and innovation at ImpactGuru
+              Measurable results from payment, compliance and automation systems across FinTech and HealthTech
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { 
-                icon: '💰',
-                number: '₹7 Crore',
-                label: 'Value Automated',
-                description: 'Automated reallocation of unutilized Care Points from marketing campaigns, recovering financial value that was previously unaccounted for',
-                color: 'bg-green-50 border-green-200 hover:border-green-400'
-              },
-              { 
-                icon: '📋',
-                number: '41,000+',
-                label: 'Policies Automated',
-                description: 'Designed automated donor policy issuance system with Email, SMS & WhatsApp communication, eliminating manual processing entirely',
+              {
+                icon: '💳',
+                number: '5+',
+                label: 'Payment Gateways',
+                description: 'Razorpay, Stripe, Cashfree, Easebuzz and Checkout.com integrated with idempotent webhook processing, so every payment and refund is processed exactly once',
                 color: 'bg-blue-50 border-blue-200 hover:border-blue-400'
               },
-              { 
-                icon: '⚡',
-                number: '2 Hours',
-                label: 'Daily Time Saved',
-                description: 'Automated settlement completion & receipt generation using RPay, Easebuzz & banking APIs, saving operations team 2+ hours per member daily',
+              {
+                icon: '🩺',
+                number: '10M+',
+                label: 'Records Checked',
+                description: '10-rule compliance Flag Engine checking healthcare providers against NPPES/CMS/OIG records, running on asynchronous Laravel queue workers',
                 color: 'bg-purple-50 border-purple-200 hover:border-purple-400'
               },
-              { 
-                icon: '🎯',
-                number: '100%',
-                label: 'Error Elimination',
-                description: 'Built OCR-driven billing dashboard for Trust & Safety team, achieving zero manual errors in billing data extraction and reconciliation',
+              {
+                icon: '⚡',
+                number: '10+ Hours',
+                label: 'Saved Daily',
+                description: 'Automated settlement completion and receipt generation using gateway and banking APIs to fetch UTRs, saving ~2 hours per operations team member every day',
                 color: 'bg-orange-50 border-orange-200 hover:border-orange-400'
+              },
+              {
+                icon: '💰',
+                number: '₹7 Crore',
+                label: 'Credits Reallocated',
+                description: 'Automated reallocation of unused Care Points from marketing campaigns into a central pool, ensuring full utilisation and accurate financial reconciliation',
+                color: 'bg-green-50 border-green-200 hover:border-green-400'
               }
             ].map((stat, index) => (
               <div 
@@ -318,24 +339,24 @@ function App() {
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">🚀</span>
                 </div>
-                <h4 className="font-bold text-gray-900 mb-2">Aug 2023</h4>
-                <p className="text-gray-600 text-sm">Joined ImpactGuru as Software Engineer I</p>
+                <h4 className="font-bold text-gray-900 mb-2">Jun 2023</h4>
+                <p className="text-gray-600 text-sm">Joined ImpactGuru: payments, refunds, settlements and automation</p>
               </div>
-              
+
               <div className="text-center">
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">💡</span>
                 </div>
-                <h4 className="font-bold text-gray-900 mb-2">2.5+ Years</h4>
-                <p className="text-gray-600 text-sm">Building automation systems & reducing operational overhead</p>
+                <h4 className="font-bold text-gray-900 mb-2">Jan 2026</h4>
+                <p className="text-gray-600 text-sm">Joined Medify Nexus: healthcare platforms, compliance and payments on AWS</p>
               </div>
-              
+
               <div className="text-center">
                 <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">📈</span>
+                  <span className="text-2xl">🎓</span>
                 </div>
-                <h4 className="font-bold text-gray-900 mb-2">Present</h4>
-                <p className="text-gray-600 text-sm">Pursuing MSc CS while delivering enterprise solutions</p>
+                <h4 className="font-bold text-gray-900 mb-2">2026</h4>
+                <p className="text-gray-600 text-sm">Completed MSc Computer Science while working full-time</p>
               </div>
             </div>
           </div>
@@ -343,10 +364,10 @@ function App() {
           {/* Key Skills */}
           <div className="mt-12 grid md:grid-cols-4 gap-4">
             {[
-              { label: 'Process Automation', icon: '⚙️' },
-              { label: 'API Integration', icon: '🔗' },
-              { label: 'OCR & Data Extraction', icon: '📊' },
-              { label: 'Webhook Systems', icon: '🔔' }
+              { label: 'Payment Systems', icon: '💳' },
+              { label: 'Idempotent Webhooks', icon: '🔔' },
+              { label: 'Laravel Queues & Jobs', icon: '⚙️' },
+              { label: 'AWS (EC2, RDS, S3, SES)', icon: '☁️' }
             ].map((skill, index) => (
               <div 
                 key={index}
@@ -374,15 +395,15 @@ function App() {
                 Software Engineer & Problem Solver
               </h3>
               <p className="text-gray-600 leading-relaxed">
-                I'm currently working as Software Engineer I at ImpactGuru, where I've automated 
-                critical workflows worth ₹7 Crores and enabled 33,000+ automated policy issuances. 
-                My work focuses on building scalable automation systems that eliminate manual processes 
-                and improve operational efficiency.
+                I'm a Software Engineer at Medify Nexus, where I build healthcare products end-to-end:
+                a US Sunshine Act compliance platform on AWS, payment integrations with idempotent
+                webhooks, and a WooCommerce-to-Laravel 12 migration. Before that, I spent two and a half
+                years at ImpactGuru building refunds, settlements and reconciliation across four payment gateways.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                Currently pursuing MSc in Computer Science from HSNC University with specialization 
-                in DevOps, Machine Learning, and Cloud Computing. I completed my BSc with a CGPA of 9.41, 
-                demonstrating strong academic excellence alongside practical experience.
+                I care about systems that stay correct under retries, duplicates and concurrency. I completed
+                my MSc in Computer Science at HSNC University while working full-time, after a BSc with a
+                CGPA of 9.41.
               </p>
               
               <div className="space-y-3 pt-4">
@@ -412,8 +433,8 @@ function App() {
                   { 
                     degree: 'MSc Computer Science', 
                     school: 'HSNC University, Mumbai', 
-                    period: '2024 - 2026 (Pursuing)',
-                    details: 'Coursework: DevOps, Machine Learning, Computational Linguistics, Big Data, Cloud Computing',
+                    period: '2024 - 2026',
+                    details: 'Completed while working full-time · DevOps, Machine Learning, Big Data, Cloud Computing',
                     color: 'border-blue-600'
                   },
                   { 
@@ -464,50 +485,101 @@ function App() {
             <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Software Engineer I</h3>
-                  <p className="text-lg text-blue-600 font-semibold">ImpactGuru</p>
-                  <p className="text-gray-600">Mumbai, Maharashtra</p>
-                </div>
-                <div className="text-gray-600 font-medium mt-2 md:mt-0 bg-blue-50 px-4 py-2 rounded-lg">
-                  Aug 2023 - Present
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                {[
+          <div className="max-w-4xl mx-auto space-y-8">
+            {[
+              {
+                role: 'Software Engineer I',
+                company: 'Medify Nexus',
+                period: 'Jan 2026 - Present',
+                achievements: [
                   {
-                    title: 'DMP CP Pool Movement',
-                    desc: 'Automated reallocation of ₹7 Crore worth of unutilized Care Points from DMP marketing campaigns to a central Pool Campaign, ensuring full CP utilization which was previously unrecognized and unaccounted for in financial tallies.'
+                    title: 'US Sunshine Act Compliance Platform',
+                    desc: 'Architected and launched the platform end-to-end for a US client: provisioned AWS EC2, RDS (MySQL) and SES, and built the Laravel backend tracking sales-rep interactions with 25+ healthcare providers for federal reporting.'
                   },
                   {
-                    title: 'Auto Donor Policy Issuance',
-                    desc: 'Designed an automated policy issuance system that sent communications via Email, SMS, and WhatsApp using GupShup Webhook. Captured donor consent and integrated it into the system. Enabled 33,000 automated policy issuances and handled 1,300 donor denials effectively without manual intervention.'
+                    title: 'Compliance Flag Engine',
+                    desc: 'Built a 10-rule engine checking HCPs against 10M+ NPPES/CMS/OIG records, then moved evaluation to asynchronous Laravel queue workers (Supervisor) with approval hard-blocks and an env toggle for instant rollback.'
+                  },
+                  {
+                    title: 'WooCommerce to Laravel 12 Migration',
+                    desc: 'Planned and executing the migration into a unified Laravel 12 backend; wrote idempotent, dry-run-first Python ETL scripts for 1,200+ products, 8,000+ orders and 5,000+ customers (reconciled against source) and moved product media to AWS S3.'
+                  },
+                  {
+                    title: 'MedifyHub',
+                    desc: 'Built the backend for a white-labelled healthcare app shipped to the Play Store in 1 month, including Agora video consultations (token generation, session lifecycle) and an OpenAI-powered chatbot that automates order placement.'
+                  },
+                  {
+                    title: 'Cashfree Payment Links',
+                    desc: 'Integrated payment links with idempotent webhook verification for 1,000+ payments/month, deduplicating repeated events so each payment confirms its order exactly once.'
+                  },
+                  {
+                    title: 'Referral Rewards Ledger',
+                    desc: 'Designed a credit, debit and redemption ledger for 2,000+ users, with transactional writes and database-level constraints to keep balances consistent.'
+                  }
+                ]
+              },
+              {
+                role: 'Software Engineer I',
+                company: 'ImpactGuru',
+                period: 'Jun 2023 - Jan 2026',
+                achievements: [
+                  {
+                    title: 'Refund Workflows',
+                    desc: 'Built idempotent, fault-tolerant refund workflows across Razorpay, Easebuzz, Stripe and Checkout.com, with webhook retries, event deduplication and automated reconciliation of 500+ failed/cancelled donations a month.'
                   },
                   {
                     title: 'Settlement Auto Completion & Receipt Generation',
-                    desc: 'Automated end-to-end settlement workflow using RPay, Easebuzz, and banking APIs to fetch UTRs and mark requests as complete. Receipt generation and dispatch were also automated, saving 2 hours daily per operations team member and eliminating human error.'
+                    desc: 'Automated settlement completion and receipt generation using gateway and banking APIs to fetch UTRs, saving ~2 hours of manual work daily per operations team member (10+ hours/day across the team).'
                   },
                   {
-                    title: 'Billing Module',
-                    desc: 'Developed an OCR-driven billing dashboard for the Trust & Safety team to extract, track, and reconcile billing data, improving visibility into outstanding balances and streamlining settlement mapping.'
+                    title: 'Care Points Pool Movement',
+                    desc: 'Automated reallocation of INR 7 Cr in unused Care Points (donor platform credits) from marketing campaigns into a central pool, ensuring full utilisation and accurate financial reconciliation.'
+                  },
+                  {
+                    title: 'Donor Policy Issuance Microservice',
+                    desc: 'Automated policy issuance with Email, SMS and WhatsApp notifications via GupShup webhooks: 33,000+ policies issued and 1,300 opt-outs handled with no manual work.'
+                  },
+                  {
+                    title: 'Hospital Bill OCR Pipelines',
+                    desc: 'Built Python OCR pipelines extracting data from hospital bills into a Trust & Safety dashboard, automating bill reconciliation and outstanding-balance tracking.'
+                  },
+                  {
+                    title: 'Centralised Export Microservice',
+                    desc: 'Replaced 100+ daily email-based exports with a centralised export service, removing SMTP load and making reports reliably downloadable.'
                   }
-                ].map((achievement, index) => (
-                  <div 
-                    key={index}
-                    className="flex items-start group hover:bg-blue-50 p-3 rounded-lg transition-all"
-                  >
-                    <span className="text-blue-600 mr-3 mt-1 flex-shrink-0 text-xl group-hover:scale-125 transition-transform">▹</span>
-                    <p className="text-gray-700 leading-relaxed">
-                      <strong className="group-hover:text-blue-600 transition-colors">{achievement.title}:</strong> {achievement.desc}
-                    </p>
+                ]
+              }
+            ].map((job) => (
+              <div
+                key={job.company}
+                className="bg-white rounded-xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+              >
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{job.role}</h3>
+                    <p className="text-lg text-blue-600 font-semibold">{job.company}</p>
+                    <p className="text-gray-600">Mumbai, Maharashtra</p>
                   </div>
-                ))}
+                  <div className="text-gray-600 font-medium mt-2 md:mt-0 bg-blue-50 px-4 py-2 rounded-lg">
+                    {job.period}
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {job.achievements.map((achievement, index) => (
+                    <div
+                      key={index}
+                      className="flex items-start group hover:bg-blue-50 p-3 rounded-lg transition-all"
+                    >
+                      <span className="text-blue-600 mr-3 mt-1 flex-shrink-0 text-xl group-hover:scale-125 transition-transform">▹</span>
+                      <p className="text-gray-700 leading-relaxed">
+                        <strong className="group-hover:text-blue-600 transition-colors">{achievement.title}:</strong> {achievement.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -520,21 +592,31 @@ function App() {
             <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                title: 'E-Commerce Website',
-                desc: 'Full-stack e-commerce platform with product management, shopping cart, and secure payment processing capabilities.',
+                title: 'AI-Powered Interview Evaluator',
+                desc: 'Full-stack app that analyses interview transcripts with NLP (Sentence-BERT) for semantic relevance, keyword matching and communication clarity, with automated candidate scoring, interviewer bias detection and an HR analytics dashboard.',
+                gradient: 'from-orange-500 to-orange-600',
+                chipColor: 'orange',
+                frontend: ['React.js'],
+                backend: ['Python', 'Flask', 'Sentence-BERT', 'Ollama', 'REST APIs']
+              },
+              {
+                title: 'E-Commerce Platform',
+                desc: 'Full-stack store with an MVC architecture, product catalogue, cart and order management, RESTful Laravel APIs, role-based authentication and authorisation, and AJAX-driven interactions.',
                 gradient: 'from-blue-500 to-blue-600',
-                frontend: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'jQuery'],
-                backend: ['PHP', 'Laravel', 'MySQL', 'AJAX']
+                chipColor: 'green',
+                frontend: ['JavaScript', 'Bootstrap', 'AJAX'],
+                backend: ['PHP', 'Laravel', 'MySQL']
               },
               {
                 title: 'House Help Connect',
-                desc: 'Platform connecting homeowners with verified house help professionals, featuring ML-based matching and recommendation system.',
+                desc: 'Service-discovery and booking platform built on Django REST framework, with ML-based helper recommendations from demand-pattern analysis.',
                 gradient: 'from-purple-500 to-purple-600',
-                frontend: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'jQuery'],
-                backend: ['Python', 'Django', 'MySQL', 'Pandas', 'NumPy', 'Sklearn']
+                chipColor: 'purple',
+                frontend: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+                backend: ['Python', 'Django', 'MySQL', 'Scikit-learn']
               }
             ].map((project, index) => (
               <div 
@@ -571,11 +653,7 @@ function App() {
                       {project.backend.map((tech, i) => (
                         <span 
                           key={i} 
-                          className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer transform hover:scale-110 ${
-                            index === 0 
-                              ? 'bg-green-100 text-green-700 hover:bg-green-600 hover:text-white' 
-                              : 'bg-purple-100 text-purple-700 hover:bg-purple-600 hover:text-white'
-                          }`}
+                          className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer transform hover:scale-110 ${BACKEND_CHIP_COLORS[project.chipColor]}`}
                         >
                           {tech}
                         </span>
@@ -600,29 +678,53 @@ function App() {
           {/* Main Skills Grid - 4 columns */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { 
-                title: 'Languages', 
-                icon: '💻', 
-                skills: ['PHP', 'JavaScript', 'Python', 'SQL', 'HTML', 'CSS'], 
-                color: 'blue' 
+              {
+                title: 'Languages',
+                icon: '💻',
+                skills: ['PHP', 'Python', 'SQL', 'JavaScript'],
+                color: 'blue'
               },
-              { 
-                title: 'Frameworks', 
-                icon: '🚀', 
-                skills: ['Laravel', 'Django', 'React', 'jQuery', 'Bootstrap'], 
-                color: 'green' 
+              {
+                title: 'Frameworks',
+                icon: '🚀',
+                skills: ['Laravel', 'Lumen', 'Django', 'Flask', 'React.js'],
+                color: 'green'
               },
-              { 
-                title: 'Tools', 
-                icon: '🛠️', 
-                skills: ['Git', 'Redis', 'Jira', 'Postman', 'VI Commands', 'Hookdeck'], 
-                color: 'purple' 
+              {
+                title: 'Databases',
+                icon: '🗄️',
+                skills: ['MySQL', 'MariaDB', 'Redis'],
+                color: 'indigo'
               },
-              { 
-                title: 'Technologies', 
-                icon: '⚙️', 
-                skills: ['API', 'Webhooks', 'GupShup', 'OCR', 'Cron Jobs', 'AJAX'], 
-                color: 'orange' 
+              {
+                title: 'Cloud & DevOps',
+                icon: '☁️',
+                skills: ['AWS EC2', 'AWS RDS', 'AWS S3', 'AWS SES', 'Linux', 'Nginx', 'Supervisor', 'Git', 'Bitbucket'],
+                color: 'orange'
+              },
+              {
+                title: 'Backend',
+                icon: '⚙️',
+                skills: ['REST APIs', 'Queues & Jobs', 'Cron / Scheduler', 'Webhooks', 'Idempotency', 'Microservices', 'JWT & Middleware Auth'],
+                color: 'purple'
+              },
+              {
+                title: 'Integrations',
+                icon: '🔗',
+                skills: ['Razorpay', 'Stripe', 'Cashfree', 'Easebuzz', 'Checkout.com', 'GupShup', 'Agora', 'OpenAI API'],
+                color: 'teal'
+              },
+              {
+                title: 'Tools',
+                icon: '🛠️',
+                skills: ['PHPUnit', 'Postman', 'Jira', 'Hookdeck', 'GitHub Copilot', 'Claude Code'],
+                color: 'blue'
+              },
+              {
+                title: 'Domains',
+                icon: '🏥',
+                skills: ['FinTech', 'Payments', 'HealthTech', 'US Healthcare Compliance'],
+                color: 'green'
               }
             ].map((category, index) => (
               <div 
@@ -639,7 +741,7 @@ function App() {
                   {category.skills.map((skill) => (
                     <span 
                       key={skill} 
-                      className={`px-3 py-1.5 bg-${category.color}-50 text-${category.color}-700 rounded-lg text-sm font-medium hover:bg-${category.color}-600 hover:text-white transition-all cursor-pointer transform hover:scale-110`}
+                      className={`px-3 py-1.5 ${CHIP_COLORS[category.color]} rounded-lg text-sm font-medium hover:text-white transition-all cursor-pointer transform hover:scale-110`}
                     >
                       {skill}
                     </span>
@@ -657,12 +759,13 @@ function App() {
             </div>
             <div className="flex flex-wrap gap-3">
               {[
-                'Settlements', 
-                'Refunds', 
-                'Reconciliation', 
-                'Revenue Management', 
-                'Payouts', 
+                'Payment Gateways',
+                'Idempotent Webhooks',
+                'Refunds',
+                'Settlements',
+                'Reconciliation',
                 'UTR Processing',
+                'Ledgers',
                 'Financial Automation'
               ].map((concept) => (
                 <span 
@@ -709,21 +812,21 @@ function App() {
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               {[
-                { 
-                  area: 'Healthcare Tech', 
-                  items: ['Policy Management', 'Donor Systems', 'Trust & Safety'] 
+                {
+                  area: 'Healthcare Tech',
+                  items: ['US Sunshine Act Compliance', 'Video Consultations', 'Hospital Bill Reconciliation']
                 },
-                { 
-                  area: 'Automation', 
-                  items: ['Workflow Automation', 'Email/SMS/WhatsApp', 'Data Extraction'] 
+                {
+                  area: 'FinTech',
+                  items: ['Payment Gateways', 'Refunds & Settlements', 'Financial Reconciliation']
                 },
-                { 
-                  area: 'FinTech', 
-                  items: ['Payment Processing', 'Banking APIs', 'Financial Reconciliation'] 
+                {
+                  area: 'Automation',
+                  items: ['Queue Workers', 'Email/SMS/WhatsApp', 'Scheduled Jobs']
                 },
-                { 
-                  area: 'Data Management', 
-                  items: ['OCR Systems', 'Data Migration', 'Reporting Dashboards'] 
+                {
+                  area: 'Data Management',
+                  items: ['ETL & Data Migration', 'OCR Pipelines', 'Report Exports']
                 }
               ].map((domain, index) => (
                 <div 
@@ -791,11 +894,12 @@ function App() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="grid md:grid-cols-2 gap-6 mb-12">
             {[
               { icon: '📧', title: 'Email', value: 'ayushmorebb@gmail.com', href: 'mailto:ayushmorebb@gmail.com' },
               { icon: '📱', title: 'Phone', value: '+91 9324843109', href: 'tel:+919324843109' },
-              { icon: '💼', title: 'LinkedIn', value: 'linkedin.com/in/AyushMore', href: 'https://www.linkedin.com/in/ayush-more-5b5b09250' }
+              { icon: '💼', title: 'LinkedIn', value: 'linkedin.com/in/ayush-more-dev', href: LINKEDIN_URL },
+              { icon: '💻', title: 'GitHub', value: 'github.com/PirateAyush', href: GITHUB_URL }
             ].map((contact, index) => (
               <a 
                 key={index}
@@ -836,10 +940,18 @@ function App() {
       {/* Footer */}
       <footer className="py-8 px-6 bg-gray-900 text-white">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-gray-400 mb-4">© 2025 Ayush More. All rights reserved.</p>
+          <p className="text-gray-400 mb-4">© {new Date().getFullYear()} Ayush More. All rights reserved.</p>
           <div className="flex justify-center gap-6">
-            <a 
-              href="https://www.linkedin.com/in/ayush-more-5b5b09250" 
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-white transition-all transform hover:scale-110"
+            >
+              GitHub
+            </a>
+            <a
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-all transform hover:scale-110"
